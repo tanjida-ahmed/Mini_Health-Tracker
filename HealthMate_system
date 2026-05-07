@@ -1,0 +1,154 @@
+while True:
+    print("\n ...HEALTHMATE SYSTEM...")
+
+    print("1. Body Check (BMI, BMR, TDEE)")
+    print("2. Water Intake Tracker")
+    print("3. Step Counter")
+    print("4. Calorie Checker")
+    print("5. Sleep Tracker")
+    print("6. Medicine Reminder ON/OFF")
+    print("7. Health Score")
+    print("8. Exit")
+
+    choice = input("Choose option (1-8): ")
+
+    #  BMI, BMR, TDEE :
+    if choice == "1":
+        weight = float(input("Weight (kg): "))
+        height = float(input("Height (cm): "))
+        age = int(input("Age: "))
+        gender = input("Gender (male/female): ").lower()
+
+        height_m = height / 100
+
+        bmi = weight / (height_m ** 2)
+
+        if gender == "male":
+            bmr = 10*weight + 6.25*height - 5*age + 5
+        else:
+            bmr = 10*weight + 6.25*height - 5*age - 161
+        print("Select activity level:")
+        print("1. Sedentary (no exercise)")
+        print("2. Lightly active")
+        print("3. Moderately active")
+        print("4. Very active")
+
+        choice=input("Choose activity level (1-4): ")
+
+        if choice == "1":
+            factor = 1.2
+        elif choice == "2":
+            factor = 1.375
+        elif choice == "3":
+            factor = 1.55
+        elif choice == "4":
+            factor = 1.725
+
+        tdee = bmr * factor
+        print("Your TDEE:", tdee)
+
+        print("BMI:", bmi)
+        print("BMR:", bmr)
+        print("TDEE:", tdee)
+
+        if bmi < 18.5:
+            print("BMI and Suggestion: Underweight, eat more nutritious food")
+        elif bmi < 25:
+            print("BMI and Suggestion: Normal  ")
+        elif bmi < 30:
+            print("BMI and Suggestion: Overweight, exercise needed")
+        else:
+            print("BMI and Suggestion: Obese, consult doctor")
+
+    # --- WATER ---
+    elif choice == "2":
+        water = int(input("How many glasses of water did you drink today?: "))
+        if water >= 8:
+            print("Great, You are well hydrated")
+        else:
+            print("Drink more water ")
+
+    # --- STEPS ---
+    elif choice == "3":
+        steps = int(input("Steps today: "))
+        if steps < 5000:
+            print("Low activity ")
+        elif steps <= 10000:
+            print("Normal activity ")
+        else:
+            print("Very active ")
+
+    # --- CALORIES ---
+    elif choice == "4":
+        cal = int(input("Calories eaten today: "))
+        if cal < tdee:
+            print("Low intake")
+        elif cal == tdee:
+            print("Normal intake ")
+        else:
+            print("High calorie ")
+
+    # --- SLEEP ---
+    elif choice == "5":
+        sleep = float(input("Hours slept: "))
+        if sleep < 6:
+            print("Poor sleep ")
+        elif sleep <= 8:
+            print("Good sleep ")
+        else:
+            print("Oversleep ")
+
+    # --- MEDICINE ---
+    elif choice == "6":
+        status = input("Medicine reminder ON/OFF: ").lower()
+        if status == "on":
+            medicine_name =input("Medicine name: ")
+            medicine_time = input("Set time (HH:MM): ")
+
+            print("Reminder set,,,: Take medicines on time")
+            from datetime import datetime
+            current_time = datetime.now().strftime( "%H:%M")
+            if current_time==medicine_time:
+                print("\aTake medicine!!!! ")
+        else:
+            print("Reminder OFF")
+
+    # ---------------- SCORE ----------------
+    elif choice == "7":
+        score = 0
+
+        print("BMI :",bmi)
+        print("Steps :",steps)
+        print("Water :",water)
+        print("Sleep :",sleep)
+
+        if  bmi>=18.5 and bmi<=24.9:
+            score += 30
+        elif bmi<18.5 or bmi>=30:
+            score+=10
+        else:
+            score+=20
+
+        if steps >= 7000:
+            score += 20
+        elif steps>=3000:
+            score +=10
+
+        if water >= 8:
+            score += 25
+        else:
+            score +=10
+        if 6 <= sleep <= 8:
+            score += 25
+        else:
+            score +=10
+
+        print("Health Score:", score, "/100")
+
+    # --- EXIT ---
+    elif choice == "8":
+        print(" Stay healthy!")
+        break
+
+    else:
+        print("Invalid choice ")
